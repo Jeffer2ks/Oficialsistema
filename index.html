@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Sites</title>
+<style>
+:root{--accent:#a855f7;--accent2:#6d28d9;--fg:#f8f7ff;--glass:rgba(22,19,34,.78);--line:#ffffff26}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial;color:var(--fg);background:#090711}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;color:white;background:var(--accent2);padding:9px 13px;border-radius:9px;font-weight:650}button:hover{filter:brightness(1.18)}button.ghost{background:#ffffff14;border:1px solid var(--line)}input,textarea,select{background:#0d0b16;color:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;outline:none}input:focus,textarea:focus{border-color:var(--accent)}
+#desk{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 20% 18%,#7c3aed55,transparent 36%),radial-gradient(ellipse at 78% 72%,#0ea5e955,transparent 34%),linear-gradient(135deg,#080711,#19102b 52%,#05060c);background-size:cover}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#08071155,transparent 45%,#0005)}
+#topbar{position:absolute;z-index:10000;top:0;left:0;right:0;height:34px;display:flex;align-items:center;gap:17px;padding:0 15px;background:#090812a8;backdrop-filter:blur(24px);border-bottom:1px solid #ffffff1a;font-size:12px}
+#brand{font-weight:850;letter-spacing:1.4px;font-size:13px}#topright{margin-left:auto;display:flex;gap:15px;align-items:center}
+#desktopIcons{position:absolute;z-index:2;top:55px;left:18px;right:18px;bottom:105px;pointer-events:none}
+.deskicon{position:absolute;width:88px;min-height:84px;display:flex;align-items:center;flex-direction:column;gap:5px;padding:8px 4px;border:1px solid transparent;border-radius:13px;text-align:center;cursor:grab;user-select:none;pointer-events:auto;text-shadow:0 2px 7px #000}
+.deskicon:hover,.deskicon.sel{background:#ffffff18;border-color:#ffffff25}.deskicon .ico{font-size:34px;line-height:39px;filter:drop-shadow(0 4px 7px #0008)}.deskicon .lbl{font-size:11px}
+#dock{position:absolute;z-index:9000;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:9px 12px;border-radius:21px;background:#161321b8;border:1px solid #ffffff30;backdrop-filter:blur(28px);box-shadow:0 15px 50px #0009}
+.dockbtn{width:48px;height:48px;padding:0;border-radius:14px;background:transparent;font-size:27px;transition:.16s}.dockbtn:hover{transform:translateY(-9px) scale(1.12);background:#ffffff20}
+.win{position:absolute;z-index:20;left:19%;top:12%;width:min(780px,78vw);height:min(540px,74vh);min-width:310px;min-height:240px;resize:both;overflow:hidden;background:rgba(21,19,32,.96);border:1px solid #ffffff35;border-radius:16px;box-shadow:0 28px 90px #000a;backdrop-filter:blur(28px)}
+.titlebar{height:43px;display:flex;align-items:center;gap:9px;padding:0 13px;background:#ffffff0b;border-bottom:1px solid #ffffff1a;cursor:move;user-select:none}
+.lights{display:flex;gap:7px}.light{width:12px;height:12px;border-radius:50%;padding:0}.red{background:#ff6058}.yellow{background:#ffbd2e}.green{background:#28c840}
+.wtitle{flex:1;text-align:center;font-size:12px;color:#e9e2f5;margin-right:50px}.winbody{height:calc(100% - 43px);padding:18px;overflow:auto}
+.card{background:#ffffff0b;border:1px solid #ffffff1c;border-radius:13px;padding:14px;margin:0 0 12px}
+.muted{color:#b9b1c9;font-size:12px;line-height:1.55}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.tile{background:#ffffff0b;border:1px solid #ffffff1c;border-radius:13px;padding:15px;cursor:pointer}.tile:hover{background:#ffffff18}.tile .big{font-size:27px;display:block;margin-bottom:7px}.tile b{font-size:13px}
+#toast{position:absolute;z-index:30000;bottom:92px;left:50%;transform:translateX(-50%);padding:11px 17px;background:#171321;border:1px solid #ffffff35;border-radius:12px;box-shadow:0 10px 30px #0008;display:none;white-space:nowrap}
+#boot,#powerScreen,#scare{position:absolute;inset:0;z-index:25000;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#05040a}
+#boot .logo{font-size:34px;font-weight:900;letter-spacing:9px}#boot .sub{font-size:10px;letter-spacing:4px;color:#a99fb9;margin-top:12px}.load{width:190px;height:3px;background:#292333;margin-top:27px;border-radius:4px;overflow:hidden}.load i{display:block;height:100%;width:0;background:var(--accent);animation:loading 2.4s ease forwards}@keyframes loading{to{width:100%}}
+#powerScreen{display:none;background:radial-gradient(circle at center,#211335,#030207 65%)}#scare{display:none;z-index:26000;background:#050208;overflow:hidden}
+#scare:before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(0deg,transparent 0 3px,#e879f922 4px 5px);animation:scan .13s infinite}
+@keyframes scan{to{transform:translateY(9px)}}#scare .horror{font-size:min(32vw,240px);filter:drop-shadow(0 0 30px #f0f)}#scare h2{letter-spacing:5px;color:#f0abfc;text-shadow:0 0 18px #c026d3}#scare .safe{font-size:12px;color:#aaa}
+#creature{position:absolute;z-index:8000;display:none;font-size:37px;pointer-events:none;filter:drop-shadow(0 0 13px #e879f9);transition:left .08s linear,top .08s linear}
+#captured{position:absolute;z-index:24000;inset:0;background:#08020dd9;display:none;align-items:center;justify-content:center;text-align:center}
+#captured .modal{width:min(410px,90vw);padding:30px;background:#21112d;border:1px solid #e879f9;border-radius:20px;box-shadow:0 0 55px #c026d366}
+#captured .monsterface{font-size:60px}
+#captured button{margin-top:8px}
+#context{position:absolute;z-index:15000;display:none;background:#191525;border:1px solid #ffffff35;border-radius:10px;padding:6px;box-shadow:0 10px 30px #0009}
+#context button{display:block;width:100%;text-align:left;background:transparent;font-size:12px}
+@media(max-width:650px){#desktopIcons{top:48px;bottom:95px}.deskicon{width:75px}.win{left:3%!important;top:7%!important;width:94vw!important;height:80vh!important}#dock{gap:2px}.dockbtn{width:39px;height:43px;font-size:23px}#topbar{gap:8px}}
+
+/* ROYAL SITES: tema monocromático prata e cinza */
+:root{--accent:#c5c8ce!important;--accent2:#777d86!important;--fg:#f1f1f1!important;--glass:rgba(22,23,26,.88)!important;--line:#bfc3ca38!important}
+body{background:#101114!important;color:#ededed!important}
+#desk{background:radial-gradient(ellipse at 50% 10%,#62666d55,transparent 42%),radial-gradient(ellipse at 85% 85%,#34383f66,transparent 36%),linear-gradient(135deg,#08090b,#292c31 48%,#101114)!important}
+#shade{background:linear-gradient(120deg,#0008,transparent 45%,#0009)!important}
+#topbar{background:#090a0dcc!important;border-bottom-color:#aeb4bd33!important;color:#e7e8eb}
+#brand{color:#f0f1f3!important;letter-spacing:2px}
+.win{background:rgba(25,26,29,.97)!important;border-color:#bfc4cc55!important;box-shadow:0 28px 90px #000c!important}
+.titlebar{background:linear-gradient(180deg,#45484e,#25272b)!important;border-bottom-color:#bfc4cc35!important}
+.wtitle{color:#f2f2f2!important}
+.card,.tile{background:linear-gradient(145deg,#ffffff0d,#777d860d)!important;border-color:#c5c9d033!important}
+.tile:hover{background:#c5c9d01c!important}
+button{background:linear-gradient(135deg,#d8dadd,#777d86)!important;color:#111!important}
+button.ghost{background:#ffffff0b!important;color:#f0f0f0!important;border-color:#c5c9d044!important}
+input,textarea,select{background:#111215!important;border-color:#9ba1aa66!important;color:#f2f2f2!important}
+#dock{background:#17191dcc!important;border-color:#c4c8cf44!important}
+.dockbtn{background:transparent!important;color:#f3f3f3!important}
+#toast{background:#202226!important;border-color:#c5c9d055!important}
+#boot,#powerScreen{background:radial-gradient(circle at center,#3b3e44,#050607 72%)!important}
+#boot .load i{background:#d4d7dc!important}
+#captured{background:#050607e8!important}
+#captured .modal{background:linear-gradient(145deg,#34373d,#111215)!important;border-color:#c7cbd2!important;box-shadow:0 0 60px #d8dce022!important}
+#captured h2{color:#f1f1f1!important;letter-spacing:3px}
+#captured .monsterface{font-size:0}
+#captured .monsterface svg{width:104px;height:90px}
+#scare{background:radial-gradient(circle,#41444a,#050506 70%)!important}
+#scare h2{color:#e3e5e8!important;text-shadow:0 0 18px #ffffff55!important}
+#scare:before{background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff12 4px 5px)!important}
+.deskicon:hover,.deskicon.sel{background:#ffffff15!important;border-color:#d5d8dd44!important}
+
+
+#creature{position:absolute;z-index:8000;display:none;width:150px;height:112px;font-size:0;pointer-events:none;filter:drop-shadow(0 0 16px #d5d8df88);transition:left .12s linear,top .12s linear;animation:lizardFlicker .22s steps(2) infinite}
+#creature svg{width:100%;height:100%;overflow:visible}
+@keyframes lizardFlicker{0%{opacity:.82;transform:translateY(0) rotate(-2deg)}50%{opacity:1;transform:translateY(-3px) rotate(1deg)}100%{opacity:.9;transform:translateY(1px) rotate(-1deg)}}
+#captured .monsterface svg{width:140px;height:100px}
+
+</style></head>
+<body>
+<div id="desk">
+ <div id="shade"></div>
+ <header id="topbar"><span id="brand">◈ ROYAL SITES</span><span id="appName">Área de Trabalho</span><div id="topright"><span>◉ Wi-Fi</span><span>▰ 100%</span><span id="date"></span><button class="ghost" style="padding:4px 8px" onclick="openApp('settings')">⚙</button></div></header>
+ <div id="desktopIcons">
+  <div class="deskicon" data-app="browser" style="left:0;top:0"><span class="ico">🌐</span><span class="lbl">Navegador</span></div>
+  <div class="deskicon" data-app="files" style="left:0;top:100px"><span class="ico">📁</span><span class="lbl">Arquivos</span></div>
+  <div class="deskicon" data-app="notes" style="left:0;top:200px"><span class="ico">📝</span><span class="lbl">Notas</span></div>
+  <div class="deskicon" data-app="images" style="left:0;top:300px"><span class="ico">🖼️</span><span class="lbl">Imagens</span></div>
+  <div class="deskicon" data-app="settings" style="left:100px;top:0"><span class="ico">🎨</span><span class="lbl">Personalizar</span></div>
+  <div class="deskicon" data-app="games" style="left:100px;top:100px"><span class="ico">👾</span><span class="lbl">Experimentos</span></div>
+  <div class="deskicon" data-app="trash" style="left:100px;top:200px"><span class="ico">🗑️</span><span class="lbl">Lixeira</span></div>
+ </div>
+ <div id="dock">
+  <button class="dockbtn" title="Navegador" onclick="openApp('browser')">🌐</button><button class="dockbtn" title="Arquivos" onclick="openApp('files')">📁</button><button class="dockbtn" title="Notas" onclick="openApp('notes')">📝</button><button class="dockbtn" title="Imagens" onclick="openApp('images')">🖼️</button><button class="dockbtn" title="Personalizar" onclick="openApp('settings')">🎨</button><button class="dockbtn" title="Desligar" onclick="shutdown()">⏻</button>
+ </div>
+ <div id="creature" aria-label="Lagarto espectral"><svg viewBox="0 0 180 120" role="img" aria-label="Lagarto espectral preto e branco">
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".34" stop-color="#777b80"/><stop offset=".68" stop-color="#17191c"/><stop offset="1" stop-color="#d8dadd"/></linearGradient>
+ <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfe1e4"/><stop offset="1" stop-color="#5d6167"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="2.8"/></filter>
+</defs>
+<ellipse cx="87" cy="102" rx="66" ry="8" fill="#000" opacity=".65" filter="url(#shadow)"/>
+<!-- tail -->
+<path d="M55 69 C33 76 27 97 8 93 C27 111 54 96 73 82" fill="none" stroke="#101114" stroke-width="15" stroke-linecap="round"/>
+<path d="M55 69 C33 76 27 97 8 93 C27 111 54 96 73 82" fill="none" stroke="url(#skin)" stroke-width="10" stroke-linecap="round"/>
+<!-- legs -->
+<path d="M73 72 L55 91 L39 94 M111 71 L129 91 L147 93 M80 53 L60 39 L44 43 M117 53 L135 39 L151 42" fill="none" stroke="#111316" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M73 72 L55 91 L39 94 M111 71 L129 91 L147 93 M80 53 L60 39 L44 43 M117 53 L135 39 L151 42" fill="none" stroke="url(#skin)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- toes -->
+<g stroke="#d7d9dc" stroke-width="3" stroke-linecap="round"><path d="M39 94l-9 5m9-5l-2 8m112-9l10 5m-10-5l3 8M44 43l-9-5m9 5l-4 7m111-8l9-5m-9 5l4 7"/></g>
+<!-- body -->
+<path d="M57 48 C65 29 103 25 124 43 C137 54 132 77 113 84 C91 93 61 79 54 65Z" fill="url(#skin)" stroke="#090a0c" stroke-width="4"/>
+<path d="M66 65 C82 78 107 80 124 64 C122 78 106 85 91 83 C78 81 68 74 66 65Z" fill="url(#belly)" opacity=".9"/>
+<!-- irregular black patches -->
+<g fill="#08090b" opacity=".88"><path d="M69 42l9-8 8 5-5 8-9 2z"/><path d="M94 34l10 2 2 8-8 4-7-6z"/><path d="M116 48l9 4-3 9-9-2z"/><path d="M80 59l7-4 6 7-5 7-9-2z"/><path d="M104 67l9-5 6 7-7 7-8-2z"/></g>
+<!-- head -->
+<path d="M116 42 C124 26 143 21 158 29 C172 36 174 50 164 59 C152 70 130 63 119 56Z" fill="url(#skin)" stroke="#090a0c" stroke-width="4"/>
+<path d="M151 53l23 7-18 5-15-4z" fill="#aeb2b8" stroke="#0a0b0d" stroke-width="3"/>
+<!-- eyes -->
+<ellipse cx="151" cy="39" rx="8" ry="6" fill="#f1f1f1"/><ellipse cx="153" cy="39" rx="2.3" ry="5" fill="#090a0c"/>
+<ellipse cx="166" cy="48" rx="4" ry="3" fill="#e9eaec"/><circle cx="167" cy="48" r="1.5" fill="#090a0c"/>
+<!-- stylized scars, non-graphic -->
+<g fill="none" stroke="#f4f4f4" stroke-width="3" stroke-linecap="round"><path d="M127 33l-8 9m13-11l-7 8M82 48l-9 8m14-7l-8 8M104 72l-8 7"/></g>
+<g fill="none" stroke="#08090b" stroke-width="2"><path d="M137 57l8-5m-6 10l8-5M60 68l8-4"/></g>
+</svg></div><div id="toast"></div><div id="context"></div>
+ <div id="captured"><div class="modal"><div class="monsterface"><svg viewBox="0 0 180 120" role="img" aria-label="Lagarto espectral preto e branco">
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".34" stop-color="#777b80"/><stop offset=".68" stop-color="#17191c"/><stop offset="1" stop-color="#d8dadd"/></linearGradient>
+ <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfe1e4"/><stop offset="1" stop-color="#5d6167"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="2.8"/></filter>
+</defs>
+<ellipse cx="87" cy="102" rx="66" ry="8" fill="#000" opacity=".65" filter="url(#shadow)"/>
+<!-- tail -->
+<path d="M55 69 C33 76 27 97 8 93 C27 111 54 96 73 82" fill="none" stroke="#101114" stroke-width="15" stroke-linecap="round"/>
+<path d="M55 69 C33 76 27 97 8 93 C27 111 54 96 73 82" fill="none" stroke="url(#skin)" stroke-width="10" stroke-linecap="round"/>
+<!-- legs -->
+<path d="M73 72 L55 91 L39 94 M111 71 L129 91 L147 93 M80 53 L60 39 L44 43 M117 53 L135 39 L151 42" fill="none" stroke="#111316" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M73 72 L55 91 L39 94 M111 71 L129 91 L147 93 M80 53 L60 39 L44 43 M117 53 L135 39 L151 42" fill="none" stroke="url(#skin)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- toes -->
+<g stroke="#d7d9dc" stroke-width="3" stroke-linecap="round"><path d="M39 94l-9 5m9-5l-2 8m112-9l10 5m-10-5l3 8M44 43l-9-5m9 5l-4 7m111-8l9-5m-9 5l4 7"/></g>
+<!-- body -->
+<path d="M57 48 C65 29 103 25 124 43 C137 54 132 77 113 84 C91 93 61 79 54 65Z" fill="url(#skin)" stroke="#090a0c" stroke-width="4"/>
+<path d="M66 65 C82 78 107 80 124 64 C122 78 106 85 91 83 C78 81 68 74 66 65Z" fill="url(#belly)" opacity=".9"/>
+<!-- irregular black patches -->
+<g fill="#08090b" opacity=".88"><path d="M69 42l9-8 8 5-5 8-9 2z"/><path d="M94 34l10 2 2 8-8 4-7-6z"/><path d="M116 48l9 4-3 9-9-2z"/><path d="M80 59l7-4 6 7-5 7-9-2z"/><path d="M104 67l9-5 6 7-7 7-8-2z"/></g>
+<!-- head -->
+<path d="M116 42 C124 26 143 21 158 29 C172 36 174 50 164 59 C152 70 130 63 119 56Z" fill="url(#skin)" stroke="#090a0c" stroke-width="4"/>
+<path d="M151 53l23 7-18 5-15-4z" fill="#aeb2b8" stroke="#0a0b0d" stroke-width="3"/>
+<!-- eyes -->
+<ellipse cx="151" cy="39" rx="8" ry="6" fill="#f1f1f1"/><ellipse cx="153" cy="39" rx="2.3" ry="5" fill="#090a0c"/>
+<ellipse cx="166" cy="48" rx="4" ry="3" fill="#e9eaec"/><circle cx="167" cy="48" r="1.5" fill="#090a0c"/>
+<!-- stylized scars, non-graphic -->
+<g fill="none" stroke="#f4f4f4" stroke-width="3" stroke-linecap="round"><path d="M127 33l-8 9m13-11l-7 8M82 48l-9 8m14-7l-8 8M104 72l-8 7"/></g>
+<g fill="none" stroke="#08090b" stroke-width="2"><path d="M137 57l8-5m-6 10l8-5M60 68l8-4"/></g>
+</svg></div><h2>O LAGARTO TE ENCONTROU</h2><p>A imagem toma a tela por 10 segundos. Pressione Esc se precisar interromper.</p><p id="captureCount" class="muted">10</p></div></div>
+ <div id="boot"><div class="logo">ROYAL SITES</div><div class="sub">A EXPERIÊNCIA ESTÁ COMEÇANDO</div><div class="load"><i></i></div></div>
+ <div id="powerScreen"><div style="font-size:52px">◈</div><h2>Royal Sites está desligado</h2><p class="muted">A sessão foi encerrada com segurança.</p><button onclick="startSystem()">Ligar novamente</button></div>
+ <div id="scare"><div class="horror">👁</div><h2>HÁ ALGO OBSERVANDO</h2><p class="safe">SIMULAÇÃO VISUAL • NENHUM ARQUIVO OU CONFIGURAÇÃO FOI ALTERADO</p><p class="safe">A simulação termina sozinha. Pressione ESC para encerrar antes.</p></div>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),desk=$('#desk');
+const appInfo={browser:['🌐','Navegador'],files:['📁','Arquivos'],notes:['📝','Notas'],images:['🖼️','Central de imagens'],settings:['🎨','Personalização'],games:['👾','Experimentos'],trash:['🗑️','Lixeira']};
+let z=30,opened={},virtualFiles=JSON.parse(localStorage.getItem('royal_files')||'[]'),noteText=localStorage.getItem('royal_note')||'',creatureTimer=null,captureTimer=null;
+function notify(msg){let t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display='none',2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openApp(id){
+ if($('#powerScreen').style.display==='flex')return;
+ if(opened[id]){opened[id].style.display='block';opened[id].style.zIndex=++z;return}
+ let [icon,name]=appInfo[id],win=document.createElement('section');win.className='win';win.style.zIndex=++z;win.dataset.app=id;
+ win.innerHTML=`<div class="titlebar"><div class="lights"><button class="light red" aria-label="Fechar"></button><button class="light yellow" aria-label="Minimizar"></button><button class="light green" aria-label="Maximizar"></button></div><div class="wtitle">${icon} ${name}</div></div><div class="winbody">${appContent(id)}</div>`;
+ desk.appendChild(win);opened[id]=win;$('#appName').textContent=name;
+ win.querySelector('.red').onclick=()=>{win.remove();delete opened[id];$('#appName').textContent='Área de Trabalho'};
+ win.querySelector('.yellow').onclick=()=>win.style.display='none';
+ win.querySelector('.green').onclick=()=>{if(win.dataset.max==='1'){Object.assign(win.style,{left:win.dataset.l,top:win.dataset.t,width:win.dataset.w,height:win.dataset.h});win.dataset.max='0'}else{Object.assign(win.dataset,{l:win.style.left,t:win.style.top,w:win.style.width,h:win.style.height});Object.assign(win.style,{left:'1%',top:'5%',width:'98%',height:'89%'});win.dataset.max='1'}};
+ win.addEventListener('pointerdown',()=>win.style.zIndex=++z);makeDraggable(win,win.querySelector('.titlebar'));wireApp(id,win);return win;
+}
+function appContent(id){
+ if(id==='browser')return `<div class="card"><h2>⌕ Pesquisa Royal</h2><div class="row"><input id="searchText" class="grow" placeholder="Pesquise qualquer assunto..."><button id="searchBtn">Pesquisar</button></div><div class="row" style="margin-top:9px"><button class="ghost" id="tabArticles">Informações</button><button class="ghost" id="tabImages">Imagens</button><button class="ghost" id="googleExternal">Pesquisar no Google ↗</button></div><p class="muted" id="searchStatus">Pesquise para ver resumos, páginas e imagens dentro do Royal Sites.</p></div><div id="searchResults" class="grid"></div>`;
+ if(id==='files')return `<h2>📁 Explorador de arquivos</h2><div class="card"><div class="row"><input id="fileName" class="grow" placeholder="Nome do arquivo (ex.: ideias.txt)"><button id="newFile">＋ Criar</button></div><p class="muted">Crie documentos virtuais, abra para editar, baixe para o computador ou mova para a lixeira.</p></div><div id="fileRows"></div>`;
+ if(id==='notes')return `<h2>📝 Bloco de notas</h2><textarea id="noteInput" style="width:100%;height:65%;resize:vertical" placeholder="Escreva aqui...">${esc(noteText)}</textarea><div class="row" style="margin-top:12px"><button id="saveNote">Salvar</button><button class="ghost" id="downloadNote">Baixar como TXT</button></div>`;
+ if(id==='images')return `<h2>🖼️ Central de imagens</h2><div class="card"><h3>Pesquisar imagens no Google</h3><div class="row"><input id="imageSearch" class="grow" placeholder="Ex.: carros esportivos, gatos, paisagem..."><button id="imageSearchBtn">Buscar imagens</button></div><p class="muted">A pesquisa abre o Google Imagens. Para baixar, abra a imagem escolhida e use o comando Salvar imagem do navegador.</p></div><div class="card"><h3>Baixar imagem por link direto</h3><input id="imageUrl" style="width:100%" placeholder="https://endereco-da-imagem.jpg"><button id="downloadImage" style="margin-top:10px">Baixar imagem</button><p class="muted">Alguns sites bloqueiam downloads externos. Nesse caso, o endereço será aberto para salvar manualmente.</p></div>`;
+ if(id==='settings')return `<h2>🎨 Personalização</h2><div class="card"><h3>Cor principal</h3><input id="accentColor" type="color" value="${localStorage.getItem('royal_accent')||'#c5c8ce'}"><h3>Papel de parede</h3><select id="wallChoice"><option value="purple">Nebulosa violeta</option><option value="blue">Azul cósmico</option><option value="red">Crimson dark</option><option value="black">Preto minimalista</option><option value="green">Floresta digital</option></select><h3>Tamanho dos ícones</h3><input id="iconScale" type="range" min="26" max="54" value="${localStorage.getItem('royal_icons')||34}"><p class="muted">Dica: arraste os ícones pela área de trabalho. Clique com o botão direito em um atalho para removê-lo.</p><button id="resetIcons" class="ghost">Restaurar ícones</button></div><div class="card"><h3>Energia</h3><button id="powerOff">Desligar Royal Sites</button></div>`;
+ if(id==='games')return `<h2>👾 Laboratório de experiências</h2><div class="card"><h3>Lagarto espectral</h3><p>O lagarto só aparece depois de 4 segundos sem movimento do mouse. Quando você mexe o mouse, ele desaparece imediatamente. Ao alcançar você, a tela mostra uma animação de captura por 10 segundos.</p><button id="startCreature">Reiniciar aparições do lagarto</button> <button class="ghost" id="stopCreature">Encerrar aparições</button></div><div class="card"><h3>☣️ Vírus cenográfico</h3><p>Ataques visuais automáticos: ruído, tela tremendo e mensagens estranhas aparecem de tempos em tempos. É uma simulação inofensiva, não altera arquivos nem configurações.</p><button id="runScare">Testar ataque visual</button></div>`;
+ if(id==='trash')return `<h2>🗑️ Lixeira</h2><div id="trashRows"></div><button id="emptyTrash" class="ghost">Esvaziar lixeira</button>`;
+ return '';
+}
+function wireApp(id,win){
+ if(id==='browser'){
+  let mode='articles',lastQuery='';
+  const input=$('#searchText'),results=$('#searchResults'),status=$('#searchStatus');
+  const showMode=m=>{mode=m;if(lastQuery)runSearch(lastQuery)};
+  $('#tabArticles').onclick=()=>showMode('articles');
+  $('#tabImages').onclick=()=>showMode('images');
+  $('#googleExternal').onclick=()=>{const q=input.value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener')};
+  async function runSearch(q){
+    lastQuery=q;status.textContent=mode==='articles'?'Buscando informações...':'Buscando imagens...';
+    results.innerHTML='<div class="card">Carregando resultados...</div>';
+    try{
+      if(mode==='articles'){
+        const url='https://pt.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=9&prop=extracts%7Cpageimages&exintro=1&explaintext=1&exsentences=3&piprop=thumbnail&pithumbsize=420&format=json&origin=*';
+        const response=await fetch(url);if(!response.ok)throw new Error('Falha ao consultar a fonte');const data=await response.json();
+        const pages=Object.values(data.query?.pages||{}).sort((x,y)=>(x.index||0)-(y.index||0));
+        if(!pages.length){results.innerHTML='<div class="card">Não encontrei artigos para esse termo. Tente outra expressão ou abra a pesquisa no Google.</div>';status.textContent='Nenhum resultado encontrado.';return}
+        results.innerHTML=pages.map(page=>`<article class="card" style="grid-column:1/-1;display:flex;gap:14px;align-items:flex-start">${page.thumbnail?.source?`<img src="${safeUrl(page.thumbnail.source)}" alt="" style="width:116px;height:100px;object-fit:cover;border-radius:9px;background:#555">`:''}<div class="grow"><h3 style="margin:0 0 7px">${esc(page.title)}</h3><p class="muted">${esc(page.extract||'Resumo indisponível.')}</p><a href="https://pt.wikipedia.org/?curid=${encodeURIComponent(page.pageid)}" target="_blank" rel="noopener">Ler fonte ↗</a></div></article>`).join('');
+        status.textContent=`${pages.length} resultados informativos. Fonte: Wikipédia.`;
+      }else{
+        const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=500&format=json&origin=*';
+        const response=await fetch(url);if(!response.ok)throw new Error('Falha ao consultar imagens');const data=await response.json();
+        const pages=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]);
+        if(!pages.length){results.innerHTML='<div class="card">Não encontrei imagens para esse termo. Tente outra palavra.</div>';status.textContent='Nenhuma imagem encontrada.';return}
+        results.innerHTML=pages.map(page=>{const info=page.imageinfo[0],src=info.thumburl||info.url;return `<article class="card"><a href="${safeUrl(info.descriptionurl||info.url)}" target="_blank" rel="noopener"><img src="${safeUrl(src)}" alt="${esc(page.title)}" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-radius:9px;background:#444"></a><p class="muted">${esc(page.title.replace(/^File:/,''))}</p><a href="${safeUrl(info.url)}" download target="_blank" rel="noopener">Abrir imagem ↗</a></article>`}).join('');
+        status.textContent=`${pages.length} imagens encontradas. Fonte: Wikimedia Commons.`;
+      }
+    }catch(err){results.innerHTML='<div class="card">Não foi possível carregar os resultados. Verifique sua conexão e tente novamente. Você também pode usar a pesquisa externa do Google.</div>';status.textContent='Falha de conexão ou bloqueio da API.'}
+  }
+  $('#searchBtn').onclick=()=>{const q=input.value.trim();if(q)runSearch(q)};
+  input.onkeydown=e=>{if(e.key==='Enter'){const q=input.value.trim();if(q)runSearch(q)}};
+  window.royalRunSearch=runSearch;
+}
+ if(id==='files'){$('#newFile').onclick=()=>{let n=$('#fileName').value.trim();if(!n)return notify('Digite o nome do arquivo.');virtualFiles.push({name:n,text:'',deleted:false});saveVirtualFiles();renderFileRows();$('#fileName').value='';notify('Arquivo criado!')};renderFileRows()}
+ if(id==='notes'){$('#saveNote').onclick=()=>{noteText=$('#noteInput').value;localStorage.setItem('royal_note',noteText);notify('Nota salva com sucesso!')};$('#downloadNote').onclick=()=>downloadBlob('minhas-notas.txt',$('#noteInput').value,'text/plain')}
+ if(id==='images'){let go=()=>{let q=$('#imageSearch').value.trim();if(q)window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q),'_blank','noopener')};$('#imageSearchBtn').onclick=go;$('#imageSearch').onkeydown=e=>{if(e.key==='Enter')go()};$('#downloadImage').onclick=async()=>{let url=$('#imageUrl').value.trim();if(!/^https?:\/\//i.test(url))return notify('Informe um endereço http ou https.');try{let response=await fetch(url);if(!response.ok)throw Error();let blob=await response.blob();downloadBlob('imagem-pesquisada',blob,blob.type||'application/octet-stream');notify('Download iniciado!')}catch{window.open(url,'_blank','noopener');notify('O site bloqueou o download automático. Salve pela aba aberta.')}}}
+ if(id==='settings'){let color=$('#accentColor');color.oninput=()=>{document.documentElement.style.setProperty('--accent',color.value);document.documentElement.style.setProperty('--accent2',color.value);localStorage.setItem('royal_accent',color.value)};$('#wallChoice').onchange=e=>setWallpaper(e.target.value);$('#iconScale').oninput=e=>{document.querySelectorAll('.deskicon .ico').forEach(i=>i.style.fontSize=e.target.value+'px');localStorage.setItem('royal_icons',e.target.value)};$('#resetIcons').onclick=resetIcons;$('#powerOff').onclick=shutdown}
+ if(id==='games'){$('#startCreature').onclick=startCreature;$('#stopCreature').onclick=stopCreature;$('#runScare').onclick=runScare}
+ if(id==='trash'){$('#emptyTrash').onclick=()=>{virtualFiles=virtualFiles.filter(f=>!f.deleted);saveVirtualFiles();renderTrashRows();notify('Lixeira esvaziada.')};renderTrashRows()}
+}
+
+function safeUrl(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:'#'}catch{return '#'}}
+function saveVirtualFiles(){localStorage.setItem('royal_files',JSON.stringify(virtualFiles))}
+function renderFileRows(){let el=$('#fileRows');if(!el)return;let active=virtualFiles.map((f,i)=>({...f,i})).filter(f=>!f.deleted);el.innerHTML=active.length?active.map(f=>`<div class="card row"><span>📄</span><b class="grow">${esc(f.name)}</b><button class="ghost" onclick="openVirtualFile(${f.i})">Abrir</button><button class="ghost" onclick="downloadVirtualFile(${f.i})">Baixar</button><button class="ghost" onclick="moveToTrash(${f.i})">Excluir</button></div>`).join(''):'<p class="muted">Ainda não há arquivos. Crie seu primeiro arquivo acima.</p>'}
+function renderTrashRows(){let el=$('#trashRows');if(!el)return;let rows=virtualFiles.map((f,i)=>({...f,i})).filter(f=>f.deleted);el.innerHTML=rows.length?rows.map(f=>`<div class="card row"><span>🗑️</span><b class="grow">${esc(f.name)}</b><button onclick="restoreFile(${f.i})">Restaurar</button><button class="ghost" onclick="deleteForever(${f.i})">Excluir definitivamente</button></div>`).join(''):'<p class="muted">A lixeira está vazia.</p>'}
+function openVirtualFile(i){let f=virtualFiles[i],text=prompt('Conteúdo de '+f.name+' (salve com OK):',f.text);if(text!==null){f.text=text;saveVirtualFiles();notify('Arquivo salvo!')}}
+function downloadVirtualFile(i){let f=virtualFiles[i];downloadBlob(f.name,f.text,'text/plain;charset=utf-8')}
+function moveToTrash(i){virtualFiles[i].deleted=true;saveVirtualFiles();renderFileRows();notify('Arquivo movido para a lixeira.')}
+function restoreFile(i){virtualFiles[i].deleted=false;saveVirtualFiles();renderTrashRows();notify('Arquivo restaurado.')}
+function deleteForever(i){if(confirm('Excluir definitivamente?')){virtualFiles.splice(i,1);saveVirtualFiles();renderTrashRows()}}
+function downloadBlob(name,data,type){let blob=data instanceof Blob?data:new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function makeDraggable(win,bar){let sx,sy,left,top;bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||win.dataset.max==='1')return;sx=e.clientX;sy=e.clientY;left=win.offsetLeft;top=win.offsetTop;bar.setPointerCapture(e.pointerId);let move=ev=>{win.style.left=Math.max(0,left+ev.clientX-sx)+'px';win.style.top=Math.max(34,top+ev.clientY-sy)+'px'};let end=()=>{bar.removeEventListener('pointermove',move);bar.removeEventListener('pointerup',end)};bar.addEventListener('pointermove',move);bar.addEventListener('pointerup',end)})}
+function resetIcons(){document.querySelectorAll('.deskicon').forEach((el,i)=>{el.style.left=(i%2?100:0)+'px';el.style.top=(Math.floor(i/2)*100)+'px';el.style.display='flex'});notify('Ícones restaurados.')}
+document.querySelectorAll('.deskicon').forEach(el=>{let sx,sy,l,t,moved=false;el.addEventListener('dblclick',()=>openApp(el.dataset.app));el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;l=el.offsetLeft;t=el.offsetTop;moved=false;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(!el.hasPointerCapture(e.pointerId))return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>7){moved=true;el.style.left=(l+e.clientX-sx)+'px';el.style.top=(t+e.clientY-sy)+'px'}});el.addEventListener('contextmenu',e=>{e.preventDefault();$('#context').style.display='block';$('#context').style.left=e.clientX+'px';$('#context').style.top=e.clientY+'px';$('#context').innerHTML='<button id="removeShortcut">Remover atalho</button><button id="cancelContext">Cancelar</button>';$('#removeShortcut').onclick=()=>{el.style.display='none';$('#context').style.display='none'};$('#cancelContext').onclick=()=>$('#context').style.display='none'})});
+document.addEventListener('click',e=>{if(!e.target.closest('#context'))$('#context').style.display='none'});
+function setWallpaper(v){let w={purple:'radial-gradient(ellipse at 20% 18%,#7c3aed66,transparent 36%),linear-gradient(135deg,#080711,#19102b 52%,#05060c)',blue:'radial-gradient(ellipse at 70% 20%,#0ea5e955,transparent 40%),linear-gradient(135deg,#030817,#102d54,#070b19)',red:'radial-gradient(ellipse at 70% 30%,#be123c55,transparent 40%),linear-gradient(135deg,#100509,#4b101e,#08060b)',black:'linear-gradient(135deg,#050505,#171717,#020202)',green:'radial-gradient(ellipse at 40% 20%,#16a34a55,transparent 40%),linear-gradient(135deg,#03110a,#123522,#030806)'};desk.style.background=w[v]||w.purple;localStorage.setItem('royal_wall',v)}
+function shutdown(){stopCreature();Object.values(opened).forEach(w=>w.style.display='none');$('#powerScreen').style.display='flex'}
+function startSystem(){$('#powerScreen').style.display='none';$('#boot').style.display='flex';setTimeout(()=>{$('#boot').style.display='none';startCreature();scheduleScare()},2400)}
+let scareTimer=null,scareActive=false;
+function runScare(){if(scareActive||$('#powerScreen').style.display==='flex')return;scareActive=true;$('#scare').style.display='flex';desk.classList.add('glitch');let messages=['SINAL INTERROMPIDO','ERRO DESCONHECIDO','ALGO ESTÁ OBSERVANDO','ROYAL SITES // FALHA'];$('#scare h2').textContent=messages[Math.floor(Math.random()*messages.length)];clearTimeout(scareTimer);scareTimer=setTimeout(closeScare,6500)}
+function scheduleScare(){clearTimeout(autoScareTimer);autoScareTimer=setTimeout(()=>{if($('#powerScreen').style.display!=='flex')runScare();scheduleScare()},26000+Math.random()*36000)}
+let autoScareTimer=null;
+function closeScare(){clearTimeout(scareTimer);$('#scare').style.display='none';desk.classList.remove('glitch');scareActive=false}
+let creatureVisible=false,mouseX=innerWidth/2,mouseY=innerHeight/2,pointerLocked=false,captureOverlayTimer=null,idleTimer=null,captureActive=false;
+function startCreature(){
+ stopCreature(false);
+ notify('O lagarto só aparece quando você fica sem mexer o mouse por 4 segundos.');
+ resetIdleTimer();
+}
+function resetIdleTimer(){
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>{
+  if($('#powerScreen').style.display!=='flex'&&!creatureVisible)spawnCreature();
+ },4000);
+}
+window.addEventListener('mousemove',e=>{
+ mouseX=e.clientX;mouseY=e.clientY;
+ // Ao mexer o mouse, o lagarto desaparece imediatamente.
+ if(creatureVisible){
+  clearInterval(creatureTimer);
+  $('#creature').style.display='none';
+  creatureVisible=false;
+ }
+ if(captureActive)endCapture();
+ resetIdleTimer();
+});
+function spawnCreature(){
+ if($('#powerScreen').style.display==='flex')return;
+ const c=$('#creature');creatureVisible=true;c.style.display='block';
+ const w=innerWidth,h=innerHeight;
+ let x=Math.random()<.5?-155:w+20,y=45+Math.random()*Math.max(120,h-220);
+ c.style.left=x+'px';c.style.top=y+'px';
+ let life=0;clearInterval(creatureTimer);
+ creatureTimer=setInterval(()=>{
+  life++;const tx=mouseX-65,ty=mouseY-48,cx=parseFloat(c.style.left)||x,cy=parseFloat(c.style.top)||y;
+  c.style.left=(cx+(tx-cx)*.075)+'px';c.style.top=(cy+(ty-cy)*.075)+'px';
+  if(Math.hypot(tx-cx,ty-cy)<105&&!captureActive)showCapture();
+  if(life>120){clearInterval(creatureTimer);c.style.display='none';creatureVisible=false;resetIdleTimer()}
+ },75);
+}
+function showCapture(){
+ if(captureActive)return;captureActive=true;
+ const overlay=$('#captured');overlay.style.display='flex';
+ let seconds=10;$('#captureCount').textContent='A presença tomou a tela. '+seconds+' segundos.';
+ clearInterval(captureOverlayTimer);
+ captureOverlayTimer=setInterval(()=>{seconds--;$('#captureCount').textContent='A presença tomou a tela. '+seconds+' segundos.';if(seconds<=0)endCapture()},1000);
+}
+function endCapture(){clearInterval(captureOverlayTimer);$('#captured').style.display='none';captureActive=false;}
+function stopCreature(show=true){
+ clearTimeout(idleTimer);clearTimeout(creatureTimer);clearInterval(creatureTimer);
+ $('#creature').style.display='none';creatureVisible=false;endCapture();
+ if(show)notify('Aparições do lagarto encerradas.');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){endCapture();closeScare()}});
+setInterval(()=>$('#date').textContent=new Date().toLocaleString('pt-BR',{weekday:'short',hour:'2-digit',minute:'2-digit'}),1000);
+document.documentElement.style.setProperty('--accent',localStorage.getItem('royal_accent')||'#c5c8ce');document.documentElement.style.setProperty('--accent2',localStorage.getItem('royal_accent')||'#777d86');let savedWall=localStorage.getItem('royal_wall');if(savedWall)setWallpaper(savedWall);
+let savedSize=localStorage.getItem('royal_icons');if(savedSize)document.querySelectorAll('.deskicon .ico').forEach(i=>i.style.fontSize=savedSize+'px');
+setTimeout(()=>{$('#boot').style.display='none';startCreature();scheduleScare()},2450);
+</script>
+</div></body></html>
